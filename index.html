@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <title>Login va Register</title>
+</head>
+<body>
+  <h2>Ro'yxatdan o'tish / Kirish</h2>
+
+  <input type="text" id="login" placeholder="Login"><br><br>
+  <input type="password" id="parol" placeholder="Parol"><br><br>
+
+  <button onclick="yuborish('/register')">Ro'yxatdan o'tish</button>
+  <button onclick="yuborish('/login')">Kirish</button>
+
+  <p id="natija"></p>
+
+  <script>
+    const API_URL = "http://127.0.0.1:8000";
+
+    async function yuborish(endpoint) {
+      const login = document.getElementById("login").value;
+      const parol = document.getElementById("parol").value;
+      const natijaEl = document.getElementById("natija");
+
+      try {
+        const response = await fetch(API_URL + endpoint, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify({
+            login: login,
+            parol: parol
+          })
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+          natijaEl.innerText = "Xato (" + response.status + "): " + JSON.stringify(data.detail);
+          return;
+        }
+
+        natijaEl.innerText = data.natija;
+      } catch (err) {
+        natijaEl.innerText = "Serverga ulanib bo'lmadi: " + err.message;
+      }
+    }
+  </script>
+</body>
+</html>
