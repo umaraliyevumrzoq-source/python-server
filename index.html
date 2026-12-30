@@ -1,52 +1,399 @@
+
 <!DOCTYPE html>
 <html lang="uz">
 <head>
-  <meta charset="UTF-8">
-  <title>Login va Register</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f5f5f7">
+<title>BEHRUZ NEXUS | Account</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont,
+    "SF Pro Display", "Segoe UI", sans-serif;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: #f5f5f7;
+    color: #1d1d1f;
+    overflow-x: hidden;
+}
+
+/* Background */
+.background {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    z-index: -1;
+}
+
+.glow {
+    position: absolute;
+    width: 350px;
+    height: 350px;
+    border-radius: 50%;
+    filter: blur(90px);
+    opacity: 0.55;
+    animation: float 8s ease-in-out infinite alternate;
+}
+
+.glow.one {
+    background: #b8c9ff;
+    top: -100px;
+    left: -100px;
+}
+
+.glow.two {
+    background: #d9baff;
+    bottom: -120px;
+    right: -100px;
+    animation-delay: 2s;
+}
+
+@keyframes float {
+    from { transform: translate(0, 0); }
+    to { transform: translate(70px, 40px); }
+}
+
+/* Main card */
+.container {
+    width: 100%;
+    max-width: 430px;
+    padding: 42px 32px;
+    background: rgba(255,255,255,0.78);
+    backdrop-filter: blur(30px);
+    -webkit-backdrop-filter: blur(30px);
+    border: 1px solid rgba(255,255,255,0.9);
+    border-radius: 30px;
+    box-shadow: 0 25px 70px rgba(0,0,0,0.09);
+    animation: appear 0.8s ease;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Logo */
+.logo {
+    width: 65px;
+    height: 65px;
+    margin: 0 auto 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 20px;
+    background: linear-gradient(135deg, #007aff, #5856d6);
+    color: white;
+    font-size: 27px;
+    font-weight: 800;
+    box-shadow: 0 10px 25px rgba(0,122,255,0.25);
+}
+
+.brand {
+    text-align: center;
+    font-size: 23px;
+    font-weight: 750;
+    letter-spacing: 2px;
+}
+
+.subtitle {
+    text-align: center;
+    color: #86868b;
+    font-size: 14px;
+    margin-top: 9px;
+    margin-bottom: 30px;
+}
+
+/* Tabs */
+.tabs {
+    display: flex;
+    padding: 5px;
+    border-radius: 14px;
+    background: #ededf0;
+    margin-bottom: 26px;
+}
+
+.tab {
+    flex: 1;
+    border: none;
+    padding: 12px 5px;
+    border-radius: 11px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #777;
+    background: transparent;
+    cursor: pointer;
+    transition: 0.25s;
+}
+
+.tab.active {
+    background: white;
+    color: #007aff;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+
+/* Inputs */
+.input-group {
+    margin-bottom: 17px;
+}
+
+label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: #555;
+}
+
+.input-box {
+    position: relative;
+}
+
+input {
+    width: 100%;
+    height: 54px;
+    padding: 0 16px;
+    border: 1px solid #dedee3;
+    border-radius: 13px;
+    background: rgba(255,255,255,0.8);
+    font-size: 15px;
+    outline: none;
+    color: #1d1d1f;
+    transition: 0.25s;
+}
+
+input:focus {
+    border-color: #007aff;
+    box-shadow: 0 0 0 4px rgba(0,122,255,0.10);
+}
+
+/* Main button */
+.main-button {
+    width: 100%;
+    height: 54px;
+    margin-top: 12px;
+    border: none;
+    border-radius: 14px;
+    background: #007aff;
+    color: white;
+    font-size: 16px;
+    font-weight: 650;
+    cursor: pointer;
+    transition: 0.25s;
+}
+
+.main-button:hover {
+    background: #0066d6;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(0,122,255,0.22);
+}
+
+.main-button:active {
+    transform: scale(0.98);
+}
+
+.main-button:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+/* Result */
+#natija {
+    min-height: 22px;
+    margin-top: 18px;
+    text-align: center;
+    font-size: 13px;
+    color: #555;
+    line-height: 1.5;
+}
+
+.footer {
+    margin-top: 28px;
+    text-align: center;
+    font-size: 12px;
+    color: #999;
+}
+
+.footer strong {
+    color: #007aff;
+}
+
+/* Responsive */
+@media(max-width: 480px) {
+    .container {
+        padding: 35px 23px;
+        border-radius: 24px;
+    }
+}
+</style>
 </head>
+
 <body>
-  <h2>Ro'yxatdan o'tish / Kirish</h2>
 
-  <input type="text" id="login" placeholder="Login"><br><br>
-  <input type="password" id="parol" placeholder="Parol"><br><br>
+<div class="background">
+    <div class="glow one"></div>
+    <div class="glow two"></div>
+</div>
 
-  <button onclick="yuborish('/register')">Ro'yxatdan o'tish</button>
-  <button onclick="yuborish('/login')">Kirish</button>
+<div class="container">
 
-  <p id="natija"></p>
+    <div class="logo">B</div>
 
-  <script>
-    const API_URL = "";
+    <h1 class="brand">BEHRUZ NEXUS</h1>
+    <p class="subtitle">Kelajagingiz shu yerdan boshlanadi.</p>
 
-    async function yuborish(endpoint) {
-      const login = document.getElementById("login").value;
-      const parol = document.getElementById("parol").value;
-      const natijaEl = document.getElementById("natija");
+    <div class="tabs">
+        <button class="tab active" id="loginTab"
+        onclick="rejim('login')">Kirish</button>
 
-      try {
+        <button class="tab" id="registerTab"
+        onclick="rejim('register')">Ro‘yxatdan o'tish</button>
+    </div>
+
+    <div class="input-group">
+        <label for="login">Login</label>
+        <input
+            type="text"
+            id="login"
+            placeholder="Loginingizni kiriting"
+            autocomplete="username"
+        >
+    </div>
+
+    <div class="input-group">
+        <label for="parol">Parol</label>
+        <input
+            type="password"
+            id="parol"
+            placeholder="Parolingizni kiriting"
+            autocomplete="current-password"
+        >
+    </div>
+
+    <button class="main-button" id="submitBtn"
+    onclick="yuborish()">
+        Kirish
+    </button>
+
+    <p id="natija" role="status" aria-live="polite"></p>
+
+    <div class="footer">
+        Powered by <strong>BEHRUZ NEXUS</strong><br><br>
+        © 2026 All rights reserved.
+    </div>
+
+</div>
+
+<script>
+const API_URL = "";
+
+let hozirgiRejim = "login";
+
+function rejim(tur) {
+    hozirgiRejim = tur;
+
+    const loginTab = document.getElementById("loginTab");
+    const registerTab = document.getElementById("registerTab");
+    const submitBtn = document.getElementById("submitBtn");
+    const natija = document.getElementById("natija");
+    const parol = document.getElementById("parol");
+
+    loginTab.classList.toggle("active", tur === "login");
+    registerTab.classList.toggle("active", tur === "register");
+
+    submitBtn.innerText =
+        tur === "login" ? "Kirish" : "Akaunt yaratish";
+
+    parol.autocomplete =
+        tur === "login" ? "current-password" : "new-password";
+
+    natija.innerText = "";
+}
+
+async function yuborish() {
+    const login = document.getElementById("login").value.trim();
+    const parol = document.getElementById("parol").value;
+    const natija = document.getElementById("natija");
+    const button = document.getElementById("submitBtn");
+
+    if (!login || !parol) {
+        natija.style.color = "#ff3b30";
+        natija.innerText = "Login va parolni kiriting!";
+        return;
+    }
+
+    button.disabled = true;
+    button.innerText = "Kutilmoqda...";
+
+    natija.style.color = "#777";
+    natija.innerText = "Server bilan bog‘lanmoqda...";
+
+    try {
+        const endpoint =
+            hozirgiRejim === "login" ? "/login" : "/register";
+
         const response = await fetch(API_URL + endpoint, {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json"
-          },
-          body: JSON.stringify({
-            login: login,
-            parol: parol
-          })
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                login: login,
+                parol: parol
+            })
         });
 
         const data = await response.json();
 
         if (!response.ok) {
-          natijaEl.innerText = "Xato (" + response.status + "): " + JSON.stringify(data.detail);
-          return;
+            throw new Error(
+                data.detail || "Serverda xatolik yuz berdi."
+            );
         }
 
-        natijaEl.innerText = data.natija;
-      } catch (err) {
-        natijaEl.innerText = "Serverga ulanib bo'lmadi: " + err.message;
-      }
+        natija.style.color =
+            data.natija && (
+                data.natija.includes("kirdingiz") ||
+                data.natija.includes("o'tdingiz")
+            ) ? "#248a3d" : "#ff3b30";
+
+        natija.innerText = data.natija || "Javob olindi.";
+
+    } catch (error) {
+        natija.style.color = "#ff3b30";
+        natija.innerText =
+            "Xatolik: " + error.message;
+    } finally {
+        button.disabled = false;
+        button.innerText =
+            hozirgiRejim === "login" ? "Kirish" : "Akaunt yaratish";
     }
-  </script>
+}
+
+// Enter tugmasi bilan yuborish
+document.querySelectorAll("input").forEach(input => {
+    input.addEventListener("keydown", event => {
+        if (event.key === "Enter") {
+            yuborish();
+        }
+    });
+});
+</script>
+
 </body>
 </html>
